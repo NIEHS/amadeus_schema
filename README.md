@@ -20,6 +20,12 @@ just check            # the CI gate
 just all              # everything, in the order REPORT.md presents it
 ```
 
+For the separate build-time producer of reviewed dataset/global catalogs, see
+[catalog_sources/README_catalog_build.md](catalog_sources/README_catalog_build.md). Its `build-catalogs`
+recipe and CI workflow consume the copied family YAML with an explicitly pinned
+Amadeus scientific toolchain and publish a build artifact. Existing committed
+`build/catalog/` publications and their synchronization remain unchanged.
+
 ---
 
 ## The model in one screen

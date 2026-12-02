@@ -1,0 +1,5 @@
+# Match the maintained Amadeus catalog toolchain, not the schema compiler's dev environment.
+PyYAML==6.0.3
+linkml==1.12.1
+linkml-runtime==1.12.1
+jsonschema==4.26.0

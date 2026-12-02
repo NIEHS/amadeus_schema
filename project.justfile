@@ -111,6 +111,11 @@ import-demo: gen-sql
 
 # ── aggregate targets ────────────────────────────────────────────────────────
 
+# Separate producer: fresh outputs, explicit external scientific toolchain.
+[group('amadeus')]
+build-catalogs AUTHORING_ROOT PYTHON="python3" OUT="build/catalog-ci":
+    {{PYTHON}} -B scripts/build_catalogs.py --authoring-root "{{AUTHORING_ROOT}}" --output-dir "{{OUT}}"
+
 # The CI gate
 [group('amadeus')]
 check: compile test-examples gen-sql load check-integrity

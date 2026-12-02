@@ -1,0 +1,182 @@
+{
+  "source_repository": "NIEHS/amadeus",
+  "source_commit": "80f9568a82463ac286e163e5bf38910c85ac2eb9",
+  "destination_repository": "NIEHS/amadeus_schema",
+  "destination_branch": "validated_global_dataset_catalogs",
+  "files_copied": 24,
+  "files": [
+    {
+      "source_path": "global_dataset_catalogs/aqs.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/aqs.yaml",
+      "sha256": "81ca692bcf95848812633e00b97231f4bb4389e0ecdac69e6bffa2351e9a0d71",
+      "size_bytes": 43095,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/cropscape.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/cropscape.yaml",
+      "sha256": "2ba2278035da5557872f615ac938e66c65ea162ccaa9ceab9fba22aac800a532",
+      "size_bytes": 10291,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/drought.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/drought.yaml",
+      "sha256": "74964cdec032a5ca8d180b4a8a6da29d6998a22a835f02989ea57079a792cdcb",
+      "size_bytes": 267505,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/ecoregion.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/ecoregion.yaml",
+      "sha256": "5cf4887c4c4798f3dd12df0da818de7e388d3ee8d6a3c3a7237b89d3f004e36d",
+      "size_bytes": 14731,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/edgar.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/edgar.yaml",
+      "sha256": "14487bf20bf4a47d28ec35b402eac339f6321990691575658b83fea5cafc1c4f",
+      "size_bytes": 77831,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/geos.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/geos.yaml",
+      "sha256": "29257a3ab4ce2f5c589eb3fcfd48d8fe96ca0bc0153215da04364a71a71fb618",
+      "size_bytes": 1097385,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/gmted.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/gmted.yaml",
+      "sha256": "32b2644a17ebe13c1b5e66d826d66021bb3a0621177f07eba77f1bb52c87fb69",
+      "size_bytes": 107502,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/goes.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/goes.yaml",
+      "sha256": "a6abf96e8afabc338dbc2d754fb600cf3868c85ff835a3ceab13434a29039c5e",
+      "size_bytes": 111597,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/gridmet.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/gridmet.yaml",
+      "sha256": "93d60085ce5496a0cfc16c4663900e02d5408977ddd6e2a5b08ded94694ca6c2",
+      "size_bytes": 157680,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/groads.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/groads.yaml",
+      "sha256": "fe6fa329f5cefbcf4c0ed82459cc53e9d02a763404df58682d13e941332ce498",
+      "size_bytes": 12897,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/hms.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/hms.yaml",
+      "sha256": "43408dfe168496a775af780076e9eb4be121aa11aa6c6a3ada169d77920da6a3",
+      "size_bytes": 8300,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/huc.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/huc.yaml",
+      "sha256": "226713c52a44c6754f0a204ee8f287f84161f6a28737acaa2f6a597d7799720c",
+      "size_bytes": 18363,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/improve.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/improve.yaml",
+      "sha256": "81564ce553e55c5689db33a60d779cf0589d9cde28df569a7e8577722168d807",
+      "size_bytes": 277620,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/koppen_geiger.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/koppen_geiger.yaml",
+      "sha256": "2360b48e73e4316302a51e6d92ee2c77e252f55dd8eeffe2a1debdd831b5d2c7",
+      "size_bytes": 41678,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/merra2.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/merra2.yaml",
+      "sha256": "068c1d543288e4fa7bfd7dc2660a9ce9a44192f67ec2a19face6653b4c503a8b",
+      "size_bytes": 6340392,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/modis.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/modis.yaml",
+      "sha256": "6bee788101573d5729fa4e2b350caa4e9ce4e4d2fc2776d0586bd1de6250cf56",
+      "size_bytes": 656317,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/narr.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/narr.yaml",
+      "sha256": "14a7ee2df35fa43583d3d2cd800ded289d8341841a04f2e634546baa24c98104",
+      "size_bytes": 151956,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/nei.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/nei.yaml",
+      "sha256": "e6d054dd9ea5d8ebc97a48f6f0fa8e3084e728718a8babaef01202ebf028de4c",
+      "size_bytes": 123412,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/nlcd.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/nlcd.yaml",
+      "sha256": "c899972c8da358293efd47e83a8704931861ff4fe1d7704c07ba9533aedcc87e",
+      "size_bytes": 24863,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/olm.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/olm.yaml",
+      "sha256": "0704acd47e8402f50198f007c35c5a14facff95c0339e8dc6be9e48cc73ac3d2",
+      "size_bytes": 110085,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/population.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/population.yaml",
+      "sha256": "216192d8fe37c998925f328836d0766f90874ccd562fca9385bd14fba9f3cba6",
+      "size_bytes": 22958,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/prism.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/prism.yaml",
+      "sha256": "409c78fece9bc7d73a7523d89a68f1179b17a69f1b79c2a55a27e4e3a8c61b1a",
+      "size_bytes": 109203,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/terraclimate.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/terraclimate.yaml",
+      "sha256": "5d7704375abc7a3f3c5001ede520a933336153f2220aaa62302827027930652f",
+      "size_bytes": 26144,
+      "source_bytes_match_commit": false
+    },
+    {
+      "source_path": "global_dataset_catalogs/tri.yaml",
+      "destination_path": "catalog_sources/global_dataset_catalogs/tri.yaml",
+      "sha256": "c54704a8c951da7dff9f2e6a4cefd795f53618f6e7cb430d809ef586e4968b37",
+      "size_bytes": 1531065,
+      "source_bytes_match_commit": false
+    }
+  ],
+  "excluded": {
+    "global_catalog.yaml": "Derived from the family union at build time",
+    "*.rds": "Regenerated and verified at build time; not authoring inputs",
+    "*.json": "Generated artifacts and reports, not YAML inputs"
+  }
+}

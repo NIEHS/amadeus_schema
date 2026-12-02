@@ -144,6 +144,9 @@ dmypy.json
 /issues
 # Machine-specific agent context (local paths, unposted drafts)
 CLAUDE.local.md
+# Validated build-time catalogs are CI artifacts, not a maintained inventory.
+/build/catalog-ci/
+/.venv-catalog-build/
 # Internal NIEHS planning documents — local reference only, never published
 /background
 src/amadeus_schema/schema/NOTES_HACK.md
