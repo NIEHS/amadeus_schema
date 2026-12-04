@@ -82,7 +82,7 @@ In `amadeus_schema`:
 - `catalog_sources/README_catalog_build.md` and this report: implementation, configuration,
   copy inventory, reproducibility steps and deployment boundaries.
 - `catalog_sources/tests/test_build_catalogs.py`: nine interface regressions.
-- `scripts/import_catalog_sources.py`: controlled initial copy.
+- [Original copy utility](https://github.com/NIEHS/amadeus_schema/blob/5c9d04a685a1216ee3ef26d075be85c802f753f5/scripts/import_catalog_sources.py): performed the controlled initial copy recorded in `copy_manifest.json`.
 - `scripts/build_catalogs.py`: fresh-output producer with explicit toolchain.
 - `.github/workflows/build-catalogs.yaml`: read-only CI build/artifact producer.
 - `project.justfile`: separate `build-catalogs` target.

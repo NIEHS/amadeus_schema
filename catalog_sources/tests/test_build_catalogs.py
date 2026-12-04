@@ -1,11 +1,12 @@
 """Source selection, overwrite protection, and build contract regressions."""
 
-import hashlib
 import importlib.util
+import io
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest.mock import patch
 
 SCHEMA_ROOT = Path(__file__).resolve().parents[2]
@@ -21,87 +22,38 @@ def module(name):
 
 
 builder = module("build_catalogs")
-importer = module("import_catalog_sources")
-
-
-class SourceImportTests(unittest.TestCase):
-    def fixture(self, root):
-        source, dest = root / "amadeus", root / "schema"
-        (source / "global_dataset_catalogs").mkdir(parents=True)
-        (source / "validated_catalog_handles").mkdir()
-        (source / "validated_catalog_handles/validate_catalogs.py").write_text(
-            "DATASETS = ('a', 'b')\n"
-        )
-        for name in ("a", "b", "global_catalog"):
-            (source / f"global_dataset_catalogs/{name}.yaml").write_text(
-                f"schema_version: '0.1.0'\nname: {name}\n"
-            )
-            (source / f"global_dataset_catalogs/{name}.rds").write_bytes(b"derived RDS")
-            (source / f"global_dataset_catalogs/{name}.json").write_text("{}")
-        dest.mkdir()
-        return source, dest
-
-    def test_import_copies_only_family_yaml_and_records_both_paths_and_hashes(self):
-        with tempfile.TemporaryDirectory() as folder:
-            source, dest = self.fixture(Path(folder))
-            with patch.object(
-                importer,
-                "git",
-                side_effect=lambda root, *args: (
-                    "validated_global_dataset_catalogs"
-                    if args[0] == "branch"
-                    else "a" * 40
-                ),
-            ):
-                receipt = importer.copy_sources(source, dest)
-                self.assertEqual(importer.copy_sources(source, dest), receipt)
-            copied = dest / importer.DESTINATION
-            self.assertEqual({p.name for p in copied.iterdir()}, {"a.yaml", "b.yaml"})
-            self.assertEqual(receipt["files_copied"], 2)
-            for entry in receipt["files"]:
-                original = source / entry["source_path"]
-                target = dest / entry["destination_path"]
-                self.assertEqual(original.read_bytes(), target.read_bytes())
-                self.assertEqual(
-                    hashlib.sha256(target.read_bytes()).hexdigest(), entry["sha256"]
-                )
-
-    def test_missing_registered_family_aborts_before_any_copy(self):
-        with tempfile.TemporaryDirectory() as folder:
-            source, dest = self.fixture(Path(folder))
-            (source / "global_dataset_catalogs/b.yaml").unlink()
-            with patch.object(
-                importer, "git", return_value="validated_global_dataset_catalogs"
-            ):
-                with self.assertRaisesRegex(ValueError, "membership mismatch"):
-                    importer.copy_sources(source, dest)
-            self.assertFalse((dest / "catalog_sources").exists())
-
-    def test_conflicting_destination_is_preserved(self):
-        with tempfile.TemporaryDirectory() as folder:
-            source, dest = self.fixture(Path(folder))
-            target = dest / importer.DESTINATION
-            target.mkdir(parents=True)
-            protected = target / "a.yaml"
-            protected.write_text("unrelated local edit")
-            with patch.object(
-                importer, "git", return_value="validated_global_dataset_catalogs"
-            ):
-                with self.assertRaisesRegex(ValueError, "instead of overwriting"):
-                    importer.copy_sources(source, dest)
-            self.assertEqual(protected.read_text(), "unrelated local edit")
-            self.assertFalse((target / "b.yaml").exists())
-
-    def test_import_refuses_wrong_branch_without_switching_it(self):
-        with tempfile.TemporaryDirectory() as folder:
-            source, dest = self.fixture(Path(folder))
-            with patch.object(importer, "git", return_value="main"):
-                with self.assertRaisesRegex(ValueError, "branch"):
-                    importer.copy_sources(source, dest)
-            self.assertFalse((dest / "catalog_sources").exists())
 
 
 class BuildContractTests(unittest.TestCase):
+    def test_cli_preserves_full_build_arguments(self):
+        root = Path("amadeus")
+        output = Path("output")
+        with (
+            patch.object(builder, "build", return_value={"status": "PASS"}) as build,
+            redirect_stdout(io.StringIO()),
+        ):
+            builder.main(
+                [
+                    "--authoring-root",
+                    str(root),
+                    "--output-dir",
+                    str(output),
+                    "--require-clean-toolchain",
+                ]
+            )
+        build.assert_called_once_with(root, output, True)
+
+    def test_json_mode_rejects_publication_arguments(self):
+        for args in (["--authoring-root", "amadeus"], ["--require-clean-toolchain"]):
+            with (
+                self.subTest(args=args),
+                redirect_stderr(io.StringIO()) as stderr,
+                self.assertRaises(SystemExit) as error,
+            ):
+                builder.main(["--json-only", *args])
+            self.assertEqual(error.exception.code, 2)
+            self.assertIn("--authoring-root", stderr.getvalue())
+
     def test_migration_receipt_records_existing_sources_and_checksums(self):
         receipt = json.loads(
             (SCHEMA_ROOT / "catalog_sources/copy_manifest.json").read_text()
@@ -112,7 +64,7 @@ class BuildContractTests(unittest.TestCase):
             paths,
             {
                 p.relative_to(SCHEMA_ROOT).as_posix()
-                for p in (SCHEMA_ROOT / importer.DESTINATION).glob("*.yaml")
+                for p in (SCHEMA_ROOT / builder.SOURCE_DIR).glob("*.yaml")
             },
         )
         # This receipt validates the initial migration. Future reviewed YAML edits
@@ -158,13 +110,44 @@ class BuildContractTests(unittest.TestCase):
                 "FAIL",
             )
 
-    def test_ci_is_read_only_and_requires_a_pinned_clean_toolchain(self):
+    def test_json_ci_uses_one_checkout_on_pushes_and_pull_requests(self):
         import yaml
 
         workflow = yaml.load(
             (SCHEMA_ROOT / ".github/workflows/build-catalogs.yaml").read_text(),
             Loader=yaml.BaseLoader,
         )
+        for event in ("push", "pull_request"):
+            self.assertIn("catalog_sources/**", workflow["on"][event]["paths"])
+            self.assertIn("scripts/catalog_json.py", workflow["on"][event]["paths"])
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        steps = workflow["jobs"]["catalogs"]["steps"]
+        checkouts = [
+            step
+            for step in steps
+            if step.get("uses", "").startswith("actions/checkout@")
+        ]
+        self.assertEqual(len(checkouts), 1)
+        self.assertNotIn("repository", checkouts[0]["with"])
+        self.assertFalse(any("setup-r@" in step.get("uses", "") for step in steps))
+        commands = "\n".join(step.get("run", "") for step in steps)
+        self.assertIn(
+            "python -B schema-source/scripts/build_catalogs.py --json-only "
+            "--output-dir schema-source/build/catalog-ci",
+            commands,
+        )
+        self.assertNotIn("Rscript", commands)
+        self.assertNotIn("AUTHORING_REF", str(workflow))
+        self.assertNotIn("git push", commands)
+
+    def test_publication_ci_is_manual_read_only_and_requires_a_clean_toolchain(self):
+        import yaml
+
+        workflow = yaml.load(
+            (SCHEMA_ROOT / ".github/workflows/build-catalogs-full.yaml").read_text(),
+            Loader=yaml.BaseLoader,
+        )
+        self.assertEqual(set(workflow["on"]), {"workflow_dispatch"})
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         steps = workflow["jobs"]["catalogs"]["steps"]
         command = next(
