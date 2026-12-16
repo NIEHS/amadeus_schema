@@ -223,6 +223,8 @@ def check_public_catalog(document):
         "product_variables",
         "assets",
         "privacy_profiles",
+        "api_endpoints",
+        "product_api_bindings",
     }
     require(
         not set(document) - allowed, "Public catalog contains non-catalog collections"

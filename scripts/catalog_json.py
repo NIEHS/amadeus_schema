@@ -12,6 +12,7 @@ import yaml
 from jsonschema import Draft201909Validator, FormatChecker
 from validate_formats import check_catalog_formats
 from validate_privacy import check_public_catalog
+from validate_api_access import check_api_access
 
 COLLECTIONS = (
     "data_sources",
@@ -21,6 +22,8 @@ COLLECTIONS = (
     "product_variables",
     "assets",
     "privacy_profiles",
+    "api_endpoints",
+    "product_api_bindings",
 )
 HANDLE_FIELDS = (
     "schema_version",
@@ -28,6 +31,8 @@ HANDLE_FIELDS = (
     "products",
     "grid_definitions",
     "privacy_profiles",
+    "api_endpoints",
+    "product_api_bindings",
 )
 CLASS_COLLECTION = dict(
     zip(
@@ -39,6 +44,8 @@ CLASS_COLLECTION = dict(
             "ProductVariable",
             "Asset",
             "PrivacyProfile",
+            "APIEndpoint",
+            "ProductAPIBinding",
         ),
         COLLECTIONS,
     )
@@ -96,7 +103,7 @@ def assemble(bundles):
     )
     united = {"schema_version": versions.pop()}
     for collection in COLLECTIONS:
-        if collection == "privacy_profiles" and not any(
+        if collection in ("privacy_profiles", "api_endpoints", "product_api_bindings") and not any(
             collection in b for b in bundles.values()
         ):
             continue  # Legacy catalogs retain their original parsed shape.
@@ -126,6 +133,7 @@ def handle(bundle):
 def check_references(bundle, slots):
     check_public_catalog(bundle)
     check_catalog_formats(bundle)
+    check_api_access(bundle)
     indexed = {c: {r["id"]: r for r in bundle.get(c) or []} for c in COLLECTIONS}
     all_ids = [r["id"] for c in COLLECTIONS for r in bundle.get(c) or []]
     require(

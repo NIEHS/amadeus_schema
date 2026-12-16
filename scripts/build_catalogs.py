@@ -294,6 +294,7 @@ def build_json(output, schema_root=ROOT):
             schema_root / "scripts/catalog_json.py",
             schema_root / "scripts/validate_formats.py",
             schema_root / "scripts/validate_privacy.py",
+            schema_root / "scripts/validate_api_access.py",
         ]
         report["input_sha256"] = {
             path.relative_to(schema_root).as_posix(): digest(path)
