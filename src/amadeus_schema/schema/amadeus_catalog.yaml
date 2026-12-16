@@ -132,6 +132,74 @@ classes:
         - value: "_narr"
         - value: "_aqs"
 
+  APIEndpoint:
+    title: API Endpoint
+    description: >-
+      A reusable provider service or bulk-delivery route, not a scientific
+      product or a concrete Asset. An optional data_source scopes a dedicated
+      service; omit it for services shared across publishing programmes.
+      Registration does not implement authentication, queries or failover.
+    slots:
+    - id
+    - name
+    - description
+    - data_source
+    - base_url
+    - documentation_url
+    - access_protocol
+    - requires_authentication
+    - auth_mechanism
+    - rate_limit_requests_per_second
+    slot_usage:
+      name:
+        required: true
+      base_url:
+        required: true
+      documentation_url:
+        required: true
+      access_protocol:
+        required: true
+
+  ProductAPIBinding:
+    title: Product API Binding
+    description: >-
+      One product's use of an endpoint for a named operation. Role and priority
+      apply within that product/operation, not globally to the service.
+      Cross-record checks enforce primary selection and fallback prerequisites.
+      An implemented binding describes retrieval only, not scientific readiness.
+    slots:
+    - id
+    - product
+    - endpoint
+    - operation
+    - role
+    - priority
+    - access_url
+    - integration_status
+    - adapter_function
+    - secondary_kind
+    - equivalence_status
+    - automatic_fallback
+    - evidence_reference
+    - description
+    slot_usage:
+      product:
+        required: true
+      endpoint:
+        required: true
+      operation:
+        required: true
+      role:
+        required: true
+      priority:
+        required: true
+      access_url:
+        required: true
+      integration_status:
+        required: true
+      automatic_fallback:
+        required: true
+
   PrivacyProfile:
     title: Public Product Privacy Profile
     description: >-
@@ -230,6 +298,8 @@ classes:
     - temporal_resolution_iso
     - temporal_alignment
     - day_boundary_convention
+    - day_label_edge
+    - day_boundary_utc
     - calendar
     - temporal_coverage_start
     - temporal_coverage_end
@@ -634,6 +704,53 @@ classes:
 
 slots:
 
+  base_url:
+    range: uri
+    description: Stable service or archive entry point, without credentials.
+
+  documentation_url:
+    range: uri
+    description: Provider documentation for this endpoint, not a data payload.
+
+  endpoint:
+    range: APIEndpoint
+    description: Reusable delivery or query service used by this binding.
+
+  operation:
+    range: string
+    pattern: '^[a-z][a-z0-9_]*$'
+    description: Named access operation; matching names define a selection scope.
+
+  role:
+    range: APIRoleEnum
+
+  priority:
+    range: integer
+    minimum_value: 1
+    description: Ascending preference within one product and operation; not fallback authorization.
+
+  integration_status:
+    range: APIIntegrationStatusEnum
+    description: Candidate or implemented access adapter; not scientific certification.
+
+  adapter_function:
+    range: string
+    description: Existing adapter function for this operation; no executable code or credentials.
+
+  secondary_kind:
+    range: APISecondaryKindEnum
+    description: Whether a secondary adds a distinct capability or is an equivalent backup.
+
+  equivalence_status:
+    range: APIEquivalenceStatusEnum
+    description: Assessment of interchangeability for the exact product and operation.
+
+  automatic_fallback:
+    range: boolean
+    description: >-
+      Policy declaration only. True requires an implemented equivalent secondary
+      with verified evidence; an actual executor must separately support it.
+
   privacy_profile:
     range: PrivacyProfile
     description: >-
@@ -833,6 +950,15 @@ slots:
     range: DayBoundaryConventionEnum
     exact_mappings:
     - envar:day_boundary_convention
+
+  day_label_edge:
+    range: DayLabelEdgeEnum
+    description: Edge of the daily interval represented by its date label.
+
+  day_boundary_utc:
+    range: string
+    pattern: '^(?:[01][0-9]|2[0-3]):[0-5][0-9]Z$'
+    description: Fixed UTC clock time at which the daily interval starts.
 
   calendar:
     range: CalendarEnum
@@ -1311,6 +1437,27 @@ slots:
     description: Companion metadata or multifile component suffixes, e.g. .shx, .dbf or .nc4.xml.
 
 enums:
+
+  APIRoleEnum:
+    permissible_values:
+      primary:
+      secondary:
+
+  APIIntegrationStatusEnum:
+    permissible_values:
+      candidate:
+      implemented:
+
+  APISecondaryKindEnum:
+    permissible_values:
+      complementary:
+      equivalent_backup:
+
+  APIEquivalenceStatusEnum:
+    permissible_values:
+      not_assessed:
+      verified:
+      rejected:
 
   HomogenisationStatusEnum:
     exact_mappings:

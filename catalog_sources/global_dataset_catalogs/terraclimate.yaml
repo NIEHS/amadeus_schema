@@ -480,3 +480,43 @@ privacy_profiles:
     joint output, audience and threat model; native cell size and masking alone do not establish privacy
     or de-identification. Classification of source data does not classify a location-linked derivative.
   location_linked_review_required: true
+api_endpoints:
+- id: amadeus:api_endpoint/climatology_lab_terraclimate_fileserver
+  name: Climatology Lab TerraClimate v1.1 NetCDF delivery
+  base_url: https://thredds.northwestknowledge.net/thredds/fileServer/TERRACLIMATE_ALL/data
+  documentation_url: https://www.climatologylab.org/terraclimate.html
+  access_protocol: https_bulk_file
+  requires_authentication: false
+  data_source: amadeus:source/climatology_lab_terraclimate
+- id: amadeus:api_endpoint/climatology_lab_terraclimate_thredds
+  name: Climatology Lab TerraClimate THREDDS
+  base_url: https://thredds.northwestknowledge.net/thredds/catalog/TERRACLIMATE_ALL/data
+  documentation_url: https://www.climatologylab.org/terraclimate.html
+  access_protocol: thredds
+  requires_authentication: false
+  data_source: amadeus:source/climatology_lab_terraclimate
+product_api_bindings:
+- id: amadeus:product_api_binding/terraclimate_v1_1_monthly_fileserver
+  product: amadeus:product/terraclimate_v1_1_monthly
+  endpoint: amadeus:api_endpoint/climatology_lab_terraclimate_fileserver
+  operation: download_monthly_series
+  role: primary
+  priority: 1
+  access_url: https://thredds.northwestknowledge.net/thredds/fileServer/TERRACLIMATE_ALL/data/
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://thredds.northwestknowledge.net/thredds/catalog/TERRACLIMATE_ALL/data/catalog.xml
+  description: Resolve HTTPServer file links in the THREDDS XML catalog by variable and year. Confirm
+    the v1.1 historical release and monthly time axis from native metadata after retrieval.
+- id: amadeus:product_api_binding/terraclimate_v1_1_monthly_thredds_catalog
+  product: amadeus:product/terraclimate_v1_1_monthly
+  endpoint: amadeus:api_endpoint/climatology_lab_terraclimate_thredds
+  operation: resolve_subset_service
+  role: primary
+  priority: 1
+  access_url: https://thredds.northwestknowledge.net/thredds/catalog/TERRACLIMATE_ALL/data/catalog.xml
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://thredds.northwestknowledge.net/thredds/dodsC/TERRACLIMATE_ALL/data/TerraClimate_tmax_2018.nc.dds
+  description: Use the THREDDS service entries to resolve OPeNDAP access to the matching v1.1 historical
+    monthly variable and annual file. A temperature descriptor and the service catalog were checked.

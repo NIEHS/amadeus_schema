@@ -231,3 +231,34 @@ privacy_profiles:
     joint output, audience and threat model; native cell size and masking alone do not establish privacy
     or de-identification. Classification of source data does not classify a location-linked derivative.
   location_linked_review_required: true
+api_endpoints:
+- id: amadeus:api_endpoint/earthdata_cmr_granule_search
+  name: NASA Earthdata CMR granule search
+  base_url: https://cmr.earthdata.nasa.gov/search
+  documentation_url: https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html
+  access_protocol: rest_api
+  requires_authentication: false
+  description: Shared public granule metadata service. Data-host authentication is separate.
+product_api_bindings:
+- id: amadeus:product_api_binding/groads_v1_global_gdb_cmr_granules
+  product: amadeus:product/groads_v1_global_gdb
+  endpoint: amadeus:api_endpoint/earthdata_cmr_granule_search
+  operation: search_granules
+  role: primary
+  priority: 1
+  access_url: https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3550192909-ESDIS
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3550192909-ESDIS&page_size=100
+  description: Select the global geodatabase ZIP from the returned collection granules.
+- id: amadeus:product_api_binding/groads_v1_regional_shp_cmr_granules
+  product: amadeus:product/groads_v1_regional_shp
+  endpoint: amadeus:api_endpoint/earthdata_cmr_granule_search
+  operation: search_granules
+  role: primary
+  priority: 1
+  access_url: https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3550192909-ESDIS
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3550192909-ESDIS&page_size=100
+  description: Select regional shapefile ZIPs for the requested region from the returned collection granules.

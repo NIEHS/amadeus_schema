@@ -314,6 +314,11 @@ enums:
         description: Daily boundary is unresolved; not an assertion of midnight or not applicable.
       not_applicable:
 
+  DayLabelEdgeEnum:
+    permissible_values:
+      start:
+      end:
+
   CalendarEnum:
     exact_mappings:
     - envar:CalendarEnum

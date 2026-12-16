@@ -456,3 +456,181 @@ privacy_profiles:
     joint output, audience and threat model; native cell size and masking alone do not establish privacy
     or de-identification. Classification of source data does not classify a location-linked derivative.
   location_linked_review_required: true
+api_endpoints:
+- id: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  name: MRLC Annual NLCD bundle delivery
+  base_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles
+  documentation_url: https://www.usgs.gov/centers/eros/science/annual-nlcd-data-access
+  access_protocol: https_bulk_file
+  requires_authentication: false
+  data_source: amadeus:source/mrlc_nlcd
+- id: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  name: Source Cooperative Annual NLCD C1V1 mosaic mirror
+  base_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop
+  documentation_url: https://source.coop/kylebarron/usgs-landcover
+  access_protocol: s3_object_store
+  requires_authentication: false
+  data_source: amadeus:source/mrlc_nlcd
+product_api_bindings:
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_lndcov_mrlc_c1v1_bundle
+  product: amadeus:product/nlcd_annual_c1v1_lndcov
+  endpoint: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  operation: retrieve_annual_mosaic
+  role: primary
+  priority: 1
+  access_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/
+  integration_status: implemented
+  adapter_function: download_nlcd
+  automatic_fallback: false
+  description: Resolve Annual_NLCD_LndCov_YYYY_CU_C1V1.zip for the requested map year. This is the MRLC
+    package including ancillary files.
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_lndcov_source_coop_c1v1_cog
+  product: amadeus:product/nlcd_annual_c1v1_lndcov
+  endpoint: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  operation: retrieve_annual_mosaic
+  role: secondary
+  priority: 2
+  access_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_LndCov_
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_LndCov_2023_CU_C1V1.tif&max-keys=4
+  description: Complementary standalone COG delivery for the LndCov CONUS C1V1 layer. Confirm the requested
+    year, COG metadata and associated sidecars. A 2023 key was verified; equivalence with the complete
+    MRLC ZIP has not been assessed.
+  secondary_kind: complementary
+  equivalence_status: not_assessed
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_lndchg_mrlc_c1v1_bundle
+  product: amadeus:product/nlcd_annual_c1v1_lndchg
+  endpoint: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  operation: retrieve_annual_mosaic
+  role: primary
+  priority: 1
+  access_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/
+  integration_status: implemented
+  adapter_function: download_nlcd
+  automatic_fallback: false
+  description: Resolve Annual_NLCD_LndChg_YYYY_CU_C1V1.zip for the requested map year. This is the MRLC
+    package including ancillary files.
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_lndchg_source_coop_c1v1_cog
+  product: amadeus:product/nlcd_annual_c1v1_lndchg
+  endpoint: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  operation: retrieve_annual_mosaic
+  role: secondary
+  priority: 2
+  access_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_LndChg_
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_LndChg_2023_CU_C1V1.tif&max-keys=4
+  description: Complementary standalone COG delivery for the LndChg CONUS C1V1 layer. Confirm the requested
+    year, COG metadata and associated sidecars. A 2023 key was verified; equivalence with the complete
+    MRLC ZIP has not been assessed.
+  secondary_kind: complementary
+  equivalence_status: not_assessed
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_lndcnf_mrlc_c1v1_bundle
+  product: amadeus:product/nlcd_annual_c1v1_lndcnf
+  endpoint: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  operation: retrieve_annual_mosaic
+  role: primary
+  priority: 1
+  access_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/
+  integration_status: implemented
+  adapter_function: download_nlcd
+  automatic_fallback: false
+  description: Resolve Annual_NLCD_LndCnf_YYYY_CU_C1V1.zip for the requested map year. This is the MRLC
+    package including ancillary files.
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_lndcnf_source_coop_c1v1_cog
+  product: amadeus:product/nlcd_annual_c1v1_lndcnf
+  endpoint: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  operation: retrieve_annual_mosaic
+  role: secondary
+  priority: 2
+  access_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_LndCnf_
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_LndCnf_2023_CU_C1V1.tif&max-keys=4
+  description: Complementary standalone COG delivery for the LndCnf CONUS C1V1 layer. Confirm the requested
+    year, COG metadata and associated sidecars. A 2023 key was verified; equivalence with the complete
+    MRLC ZIP has not been assessed.
+  secondary_kind: complementary
+  equivalence_status: not_assessed
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_fctimp_mrlc_c1v1_bundle
+  product: amadeus:product/nlcd_annual_c1v1_fctimp
+  endpoint: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  operation: retrieve_annual_mosaic
+  role: primary
+  priority: 1
+  access_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/
+  integration_status: implemented
+  adapter_function: download_nlcd
+  automatic_fallback: false
+  description: Resolve Annual_NLCD_FctImp_YYYY_CU_C1V1.zip for the requested map year. This is the MRLC
+    package including ancillary files.
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_fctimp_source_coop_c1v1_cog
+  product: amadeus:product/nlcd_annual_c1v1_fctimp
+  endpoint: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  operation: retrieve_annual_mosaic
+  role: secondary
+  priority: 2
+  access_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_FctImp_
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_FctImp_2023_CU_C1V1.tif&max-keys=4
+  description: Complementary standalone COG delivery for the FctImp CONUS C1V1 layer. Confirm the requested
+    year, COG metadata and associated sidecars. A 2023 key was verified; equivalence with the complete
+    MRLC ZIP has not been assessed.
+  secondary_kind: complementary
+  equivalence_status: not_assessed
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_impdsc_mrlc_c1v1_bundle
+  product: amadeus:product/nlcd_annual_c1v1_impdsc
+  endpoint: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  operation: retrieve_annual_mosaic
+  role: primary
+  priority: 1
+  access_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/
+  integration_status: implemented
+  adapter_function: download_nlcd
+  automatic_fallback: false
+  description: Resolve Annual_NLCD_ImpDsc_YYYY_CU_C1V1.zip for the requested map year. This is the MRLC
+    package including ancillary files.
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_impdsc_source_coop_c1v1_cog
+  product: amadeus:product/nlcd_annual_c1v1_impdsc
+  endpoint: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  operation: retrieve_annual_mosaic
+  role: secondary
+  priority: 2
+  access_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_ImpDsc_
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_ImpDsc_2023_CU_C1V1.tif&max-keys=4
+  description: Complementary standalone COG delivery for the ImpDsc CONUS C1V1 layer. Confirm the requested
+    year, COG metadata and associated sidecars. A 2023 key was verified; equivalence with the complete
+    MRLC ZIP has not been assessed.
+  secondary_kind: complementary
+  equivalence_status: not_assessed
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_spcchg_mrlc_c1v1_bundle
+  product: amadeus:product/nlcd_annual_c1v1_spcchg
+  endpoint: amadeus:api_endpoint/mrlc_annual_nlcd_bulk
+  operation: retrieve_annual_mosaic
+  role: primary
+  priority: 1
+  access_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/
+  integration_status: implemented
+  adapter_function: download_nlcd
+  automatic_fallback: false
+  description: Resolve Annual_NLCD_SpcChg_YYYY_CU_C1V1.zip for the requested map year. This is the MRLC
+    package including ancillary files.
+- id: amadeus:product_api_binding/nlcd_annual_c1v1_spcchg_source_coop_c1v1_cog
+  product: amadeus:product/nlcd_annual_c1v1_spcchg
+  endpoint: amadeus:api_endpoint/source_coop_annual_nlcd_c1v1
+  operation: retrieve_annual_mosaic
+  role: secondary
+  priority: 2
+  access_url: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_SpcChg_
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop?list-type=2&prefix=kylebarron%2Fusgs-landcover%2Fannual-nlcd%2Fc1%2Fv1%2Fcu%2Fmosaic%2FAnnual_NLCD_SpcChg_2023_CU_C1V1.tif&max-keys=4
+  description: Complementary standalone COG delivery for the SpcChg CONUS C1V1 layer. Confirm the requested
+    year, COG metadata and associated sidecars. A 2023 key was verified; equivalence with the complete
+    MRLC ZIP has not been assessed.
+  secondary_kind: complementary
+  equivalence_status: not_assessed

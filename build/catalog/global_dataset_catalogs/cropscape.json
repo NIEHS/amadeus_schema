@@ -113,5 +113,53 @@
       "linkage_risk_note": "Public environmental information does not automatically constitute PHI. Values, time series, geographic memberships, distances and combinations of datasets may constrain individual or household locations when linked to precise residences or auxiliary information. Assess the actual joint output, audience and threat model; native cell size and masking alone do not establish privacy or de-identification. Classification of source data does not classify a location-linked derivative.",
       "location_linked_review_required": true
     }
+  ],
+  "api_endpoints": [
+    {
+      "id": "amadeus:api_endpoint/usda_cdl_historical_bulk",
+      "name": "USDA NASS national CDL downloads",
+      "base_url": "https://www.nass.usda.gov/sites/default/files/Research_and_Science/Cropland/Release/datasets",
+      "documentation_url": "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/index.php",
+      "access_protocol": "https_bulk_file",
+      "requires_authentication": false,
+      "data_source": "amadeus:source/usda_nass_cdl"
+    },
+    {
+      "id": "amadeus:api_endpoint/usda_croplandcros_cdl_wm",
+      "name": "USDA CroplandCROS CDL Web Mercator ImageServer",
+      "base_url": "https://pdi.scinet.usda.gov/image/rest/services/CDL_WM/ImageServer",
+      "documentation_url": "https://www.nass.usda.gov/developer/",
+      "access_protocol": "arcgis_service",
+      "requires_authentication": false,
+      "data_source": "amadeus:source/usda_nass_cdl"
+    }
+  ],
+  "product_api_bindings": [
+    {
+      "id": "amadeus:product_api_binding/cdl_usda_conus_30m_2008_2023_usda_cdl_download",
+      "product": "amadeus:product/cdl_usda_conus_30m_2008_2023",
+      "endpoint": "amadeus:api_endpoint/usda_cdl_historical_bulk",
+      "operation": "download_annual_raster",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://www.nass.usda.gov/sites/default/files/Research_and_Science/Cropland/Release/datasets/",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/index.php",
+      "description": "Select the USDA national YYYY_30m_cdls.zip file for 2008–2023. Use the release index to resolve any relocated bundle."
+    },
+    {
+      "id": "amadeus:product_api_binding/cdl_usda_conus_30m_2008_2023_croplandcros_historical_layers",
+      "product": "amadeus:product/cdl_usda_conus_30m_2008_2023",
+      "endpoint": "amadeus:api_endpoint/usda_croplandcros_cdl_wm",
+      "operation": "discover_historical_layers",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://pdi.scinet.usda.gov/image/rest/services/CDL_WM/ImageServer/query?f=json&where=Year+%3E%3D+2008+AND+Year+%3C%3D+2023&outFields=Year%2CName&returnDistinctValues=true&returnGeometry=false",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://pdi.scinet.usda.gov/image/rest/services/CDL_WM/ImageServer/query?f=json&where=Year+%3E%3D+2008+AND+Year+%3C%3D+2023&outFields=Year%2CName&returnDistinctValues=true&returnGeometry=false",
+      "description": "Query the historical mosaic catalog for the 2008–2023 native 30 m source layer names. The image service advertises EPSG:3857; use the USDA bundle for native EPSG:5070 class rasters."
+    }
   ]
 }

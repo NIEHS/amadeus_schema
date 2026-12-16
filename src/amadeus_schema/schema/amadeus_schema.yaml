@@ -99,6 +99,8 @@ classes:
     - schema_version
     - data_sources
     - products
+    - api_endpoints
+    - product_api_bindings
     - grid_definitions
     - canonical_variables
     - product_variables
@@ -120,6 +122,18 @@ classes:
     - privacy_release_assessments
 
 slots:
+
+  api_endpoints:
+    range: APIEndpoint
+    multivalued: true
+    inlined_as_list: true
+    description: Optional reusable access services; absence preserves existing catalogs.
+
+  product_api_bindings:
+    range: ProductAPIBinding
+    multivalued: true
+    inlined_as_list: true
+    description: Optional product/operation access policies, not an enabled routing engine.
 
   privacy_profiles:
     range: PrivacyProfile

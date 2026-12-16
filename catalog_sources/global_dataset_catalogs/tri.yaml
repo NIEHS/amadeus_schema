@@ -21874,3 +21874,24 @@ privacy_profiles:
     joint output, audience and threat model; native cell size and masking alone do not establish privacy
     or de-identification. Classification of source data does not classify a location-linked derivative.
   location_linked_review_required: true
+api_endpoints:
+- id: amadeus:api_endpoint/epa_tri_basic_export
+  name: EPA TRI Basic CSV export
+  base_url: https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download
+  documentation_url: https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present
+  access_protocol: rest_api
+  requires_authentication: false
+  data_source: amadeus:source/epa_tri_basic
+product_api_bindings:
+- id: amadeus:product_api_binding/tri_basic_2020_verified_chemicals_epa_tri_basic
+  product: amadeus:product/tri_basic_2020_verified_chemicals
+  endpoint: amadeus:api_endpoint/epa_tri_basic_export
+  operation: retrieve_basic_csv
+  role: primary
+  priority: 1
+  access_url: https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2020_NC/csv
+  integration_status: implemented
+  adapter_function: download_tri
+  automatic_fallback: false
+  description: Scoped to the cataloged reporting year 2020 and North Carolina jurisdiction. EPA can revise
+    historical filings, so retain retrieval date and file identity.

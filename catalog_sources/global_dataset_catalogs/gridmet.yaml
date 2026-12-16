@@ -2782,3 +2782,24 @@ privacy_profiles:
     joint output, audience and threat model; native cell size and masking alone do not establish privacy
     or de-identification. Classification of source data does not classify a location-linked derivative.
   location_linked_review_required: true
+api_endpoints:
+- id: amadeus:api_endpoint/climatology_lab_gridmet_opendap
+  name: Climatology Lab gridMET OPeNDAP
+  base_url: https://thredds.northwestknowledge.net/thredds/dodsC/MET
+  documentation_url: https://www.climatologylab.org/gridmet.html
+  access_protocol: opendap
+  requires_authentication: false
+  data_source: amadeus:source/climatology_lab
+product_api_bindings:
+- id: amadeus:product_api_binding/gridmet_opendap_tmmx
+  product: amadeus:product/gridmet
+  endpoint: amadeus:api_endpoint/climatology_lab_gridmet_opendap
+  operation: subset_daily_maximum_temperature
+  role: primary
+  priority: 1
+  access_url: https://thredds.northwestknowledge.net/thredds/dodsC/MET/tmmx/
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://thredds.northwestknowledge.net/thredds/dodsC/MET/tmmx/tmmx_2020.nc.dds
+  description: Subset annual tmmx NetCDF files by index using OPeNDAP. A 2020 dataset descriptor was checked.
+    Inspect requested years and decode native units, packing and day labels.

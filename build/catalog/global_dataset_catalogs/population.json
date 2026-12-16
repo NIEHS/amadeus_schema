@@ -378,5 +378,83 @@
       "linkage_risk_note": "Public environmental information does not automatically constitute PHI. Values, time series, geographic memberships, distances and combinations of datasets may constrain individual or household locations when linked to precise residences or auxiliary information. Assess the actual joint output, audience and threat model; native cell size and masking alone do not establish privacy or de-identification. Classification of source data does not classify a location-linked derivative.",
       "location_linked_review_required": true
     }
+  ],
+  "api_endpoints": [
+    {
+      "id": "amadeus:api_endpoint/earthdata_cmr_granule_search",
+      "name": "NASA Earthdata CMR granule search",
+      "base_url": "https://cmr.earthdata.nasa.gov/search",
+      "documentation_url": "https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html",
+      "access_protocol": "rest_api",
+      "requires_authentication": false,
+      "description": "Shared public granule metadata service. Data-host authentication is separate."
+    }
+  ],
+  "product_api_bindings": [
+    {
+      "id": "amadeus:product_api_binding/gpwv4_unwpp2015_density_r11_30_sec_cmr_granules",
+      "product": "amadeus:product/gpwv4_unwpp2015_density_r11_30_sec",
+      "endpoint": "amadeus:api_endpoint/earthdata_cmr_granule_search",
+      "operation": "search_granules",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS&page_size=100",
+      "description": "Select WPP-adjusted revision 11 GeoTIFF ZIPs for the requested epoch and 30_sec file resolution from the returned collection granules."
+    },
+    {
+      "id": "amadeus:product_api_binding/gpwv4_unwpp2015_density_r11_2pt5_min_cmr_granules",
+      "product": "amadeus:product/gpwv4_unwpp2015_density_r11_2pt5_min",
+      "endpoint": "amadeus:api_endpoint/earthdata_cmr_granule_search",
+      "operation": "search_granules",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS&page_size=100",
+      "description": "Select WPP-adjusted revision 11 GeoTIFF ZIPs for the requested epoch and 2pt5_min file resolution from the returned collection granules."
+    },
+    {
+      "id": "amadeus:product_api_binding/gpwv4_unwpp2015_density_r11_15_min_cmr_granules",
+      "product": "amadeus:product/gpwv4_unwpp2015_density_r11_15_min",
+      "endpoint": "amadeus:api_endpoint/earthdata_cmr_granule_search",
+      "operation": "search_granules",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS&page_size=100",
+      "description": "Select WPP-adjusted revision 11 GeoTIFF ZIPs for the requested epoch and 15_min file resolution from the returned collection granules."
+    },
+    {
+      "id": "amadeus:product_api_binding/gpwv4_unwpp2015_density_r11_30_min_cmr_granules",
+      "product": "amadeus:product/gpwv4_unwpp2015_density_r11_30_min",
+      "endpoint": "amadeus:api_endpoint/earthdata_cmr_granule_search",
+      "operation": "search_granules",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS&page_size=100",
+      "description": "Select WPP-adjusted revision 11 GeoTIFF ZIPs for the requested epoch and 30_min file resolution from the returned collection granules."
+    },
+    {
+      "id": "amadeus:product_api_binding/gpwv4_unwpp2015_density_r11_60_min_cmr_granules",
+      "product": "amadeus:product/gpwv4_unwpp2015_density_r11_60_min",
+      "endpoint": "amadeus:api_endpoint/earthdata_cmr_granule_search",
+      "operation": "search_granules",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C3540929692-ESDIS&page_size=100",
+      "description": "Select WPP-adjusted revision 11 GeoTIFF ZIPs for the requested epoch and 1_deg file resolution from the returned collection granules."
+    }
   ]
 }

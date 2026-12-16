@@ -618,3 +618,84 @@ privacy_profiles:
     joint output, audience and threat model; native cell size and masking alone do not establish privacy
     or de-identification. Classification of source data does not classify a location-linked derivative.
   location_linked_review_required: true
+api_endpoints:
+- id: amadeus:api_endpoint/figshare_public_article_metadata
+  name: Figshare public article metadata
+  base_url: https://api.figshare.com/v2/articles
+  documentation_url: https://docs.figshare.com/v2/
+  access_protocol: rest_api
+  requires_authentication: false
+  data_source: amadeus:source/koppen_geiger_beck
+product_api_bindings:
+- id: amadeus:product_api_binding/koppen_v1_present_0p0083_figshare_version
+  product: amadeus:product/koppen_v1_present_0p0083
+  endpoint: amadeus:api_endpoint/figshare_public_article_metadata
+  operation: resolve_archive_metadata
+  role: primary
+  priority: 1
+  access_url: https://api.figshare.com/v2/articles/6396959/versions/2
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://api.figshare.com/v2/articles/6396959/versions/2
+  description: Article 6396959 version 2 lists Beck_KG_V1.zip as file 12407516. Select the product’s period
+    and resolution inside that shared archive.
+- id: amadeus:product_api_binding/koppen_v1_future_0p0083_figshare_version
+  product: amadeus:product/koppen_v1_future_0p0083
+  endpoint: amadeus:api_endpoint/figshare_public_article_metadata
+  operation: resolve_archive_metadata
+  role: primary
+  priority: 1
+  access_url: https://api.figshare.com/v2/articles/6396959/versions/2
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://api.figshare.com/v2/articles/6396959/versions/2
+  description: Article 6396959 version 2 lists Beck_KG_V1.zip as file 12407516. Select the product’s period
+    and resolution inside that shared archive.
+- id: amadeus:product_api_binding/koppen_v1_present_0p083_figshare_version
+  product: amadeus:product/koppen_v1_present_0p083
+  endpoint: amadeus:api_endpoint/figshare_public_article_metadata
+  operation: resolve_archive_metadata
+  role: primary
+  priority: 1
+  access_url: https://api.figshare.com/v2/articles/6396959/versions/2
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://api.figshare.com/v2/articles/6396959/versions/2
+  description: Article 6396959 version 2 lists Beck_KG_V1.zip as file 12407516. Select the product’s period
+    and resolution inside that shared archive.
+- id: amadeus:product_api_binding/koppen_v1_future_0p083_figshare_version
+  product: amadeus:product/koppen_v1_future_0p083
+  endpoint: amadeus:api_endpoint/figshare_public_article_metadata
+  operation: resolve_archive_metadata
+  role: primary
+  priority: 1
+  access_url: https://api.figshare.com/v2/articles/6396959/versions/2
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://api.figshare.com/v2/articles/6396959/versions/2
+  description: Article 6396959 version 2 lists Beck_KG_V1.zip as file 12407516. Select the product’s period
+    and resolution inside that shared archive.
+- id: amadeus:product_api_binding/koppen_v1_present_0p5_figshare_version
+  product: amadeus:product/koppen_v1_present_0p5
+  endpoint: amadeus:api_endpoint/figshare_public_article_metadata
+  operation: resolve_archive_metadata
+  role: primary
+  priority: 1
+  access_url: https://api.figshare.com/v2/articles/6396959/versions/2
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://api.figshare.com/v2/articles/6396959/versions/2
+  description: Article 6396959 version 2 lists Beck_KG_V1.zip as file 12407516. Select the product’s period
+    and resolution inside that shared archive.
+- id: amadeus:product_api_binding/koppen_v1_future_0p5_figshare_version
+  product: amadeus:product/koppen_v1_future_0p5
+  endpoint: amadeus:api_endpoint/figshare_public_article_metadata
+  operation: resolve_archive_metadata
+  role: primary
+  priority: 1
+  access_url: https://api.figshare.com/v2/articles/6396959/versions/2
+  integration_status: candidate
+  automatic_fallback: false
+  evidence_reference: https://api.figshare.com/v2/articles/6396959/versions/2
+  description: Article 6396959 version 2 lists Beck_KG_V1.zip as file 12407516. Select the product’s period
+    and resolution inside that shared archive.

@@ -2615,5 +2615,31 @@
       "linkage_risk_note": "Public environmental information does not automatically constitute PHI. Values, time series, geographic memberships, distances and combinations of datasets may constrain individual or household locations when linked to precise residences or auxiliary information. Assess the actual joint output, audience and threat model; native cell size and masking alone do not establish privacy or de-identification. Classification of source data does not classify a location-linked derivative.",
       "location_linked_review_required": true
     }
+  ],
+  "api_endpoints": [
+    {
+      "id": "amadeus:api_endpoint/noaa_psl_narr_thredds",
+      "name": "NOAA PSL NARR THREDDS catalog",
+      "base_url": "https://psl.noaa.gov/thredds/catalog/Datasets/NARR/Dailies/monolevel",
+      "documentation_url": "https://psl.noaa.gov/data/gridded/data.narr.monolevel.html",
+      "access_protocol": "thredds",
+      "requires_authentication": false,
+      "data_source": "amadeus:source/noaa_psl_narr"
+    }
+  ],
+  "product_api_bindings": [
+    {
+      "id": "amadeus:product_api_binding/narr_psl_daily_surface_thredds_monolevel",
+      "product": "amadeus:product/narr_psl_daily_surface",
+      "endpoint": "amadeus:api_endpoint/noaa_psl_narr_thredds",
+      "operation": "resolve_subset_service",
+      "role": "primary",
+      "priority": 1,
+      "access_url": "https://psl.noaa.gov/thredds/catalog/Datasets/NARR/Dailies/monolevel/catalog.html",
+      "integration_status": "candidate",
+      "automatic_fallback": false,
+      "evidence_reference": "https://psl.noaa.gov/thredds/catalog/Datasets/NARR/Dailies/monolevel/catalog.html?dataset=Datasets%2FNARR%2FDailies%2Fmonolevel%2Fair.2m.2025.nc",
+      "description": "Resolve annual daily monolevel datasets and their advertised OPeNDAP URLs. Confirm variable and daily statistic. The pressure- and soil-level profiles use different catalogs."
+    }
   ]
 }
