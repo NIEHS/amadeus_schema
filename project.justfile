@@ -111,10 +111,30 @@ import-demo: gen-sql
 
 # ── aggregate targets ────────────────────────────────────────────────────────
 
-# Separate producer: fresh outputs, explicit external scientific toolchain.
+# Build reviewed catalogs with -routine (JSON) or -full (publication).
 [group('amadeus')]
-build-catalogs AUTHORING_ROOT PYTHON="python3" OUT="build/catalog-ci":
-    {{PYTHON}} -B scripts/build_catalogs.py --authoring-root "{{AUTHORING_ROOT}}" --output-dir "{{OUT}}"
+[positional-arguments]
+build-catalogs MODE_OR_AUTHORING_ROOT *ARGS:
+    #!/usr/bin/env bash
+    set -eu
+    case "$1" in
+        -routine)
+            if [ "$#" -gt 3 ]; then
+                echo "Usage: just build-catalogs -routine [PYTHON [OUT]]" >&2
+                exit 2
+            fi
+            exec "${2:-python3}" -B scripts/build_catalogs.py --json-only --output-dir "${3:-build/catalog-ci}"
+            ;;
+        -full) shift ;;
+        -*) printf 'Unknown catalog build mode: %s\n' "$1" >&2; exit 2 ;;
+    esac
+
+    # Existing full-build calls can still start with the authoring checkout.
+    if [ "$#" -eq 0 ]; then
+        echo "Usage: just build-catalogs -full AUTHORING_ROOT [PYTHON [OUT [--require-clean-toolchain]]]" >&2
+        exit 2
+    fi
+    exec "${2:-python3}" -B scripts/build_catalogs.py --authoring-root "$1" --output-dir "${3:-build/catalog-ci}" "${@:4}"
 
 # The CI gate
 [group('amadeus')]
